@@ -6,5 +6,4 @@ then
 fi
 
 read -r -s -p "[sudo] sudo password for $(whoami):" pass
-
 brew bundle --file=./Brewfile
