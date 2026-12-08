@@ -13,6 +13,9 @@ cask "font-asta-sans"
 cask "font-black-han-sans"
 
 # formulae
+brew "git"
+brew "curl"
+brew "wget"
 brew "zsh-autocomplete"
 brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
@@ -22,8 +25,15 @@ brew "git-credential-oauth"
 brew "mole"
 brew "fastfetch"
 
+# appstore
+mas "GarageBand", id: 682658836
+mas "iMovie", id: 408981434
+mas "Keynote", id: 361285480
+mas "Numbers", id: 361304891
+mas "Pages", id: 361309726
+mas "Amphetamine", id: 937984704
+
 # cask
-cask "oracle-jdk"
 cask "rectangle"
 cask "iina"
 cask "keka"
