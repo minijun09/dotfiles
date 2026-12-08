@@ -1,6 +1,5 @@
 dotfiles
 
-Setup
 bash setup.macos.sh
 zsh setup.zsh.sh
 bash setup.bash.sh
