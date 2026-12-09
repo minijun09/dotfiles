@@ -1,7 +1,5 @@
 dotfiles
 
-Install packages
 bash setup.macos.sh
-
-Set up Zsh
 zsh setup.zsh.sh
+bash setup.bash.sh
