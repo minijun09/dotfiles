@@ -1,0 +1,3 @@
+# Clink defaults from dotfiles
+autosuggest.enable = True
+autosuggest.inline = True

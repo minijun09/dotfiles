@@ -1,0 +1,51 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "version": 4,
+  "final_space": true,
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "segments": [
+        {
+          "type": "session",
+          "style": "plain",
+          "foreground": "green",
+          "foreground_templates": [
+            "{{ if .Root }}red{{ end }}"
+          ],
+          "template": "<b>{{ if not .Root }}{{ .UserName }}@{{ end }}{{ first (splitList \".\" .HostName) }}</b> "
+        },
+        {
+          "type": "path",
+          "style": "plain",
+          "foreground": "blue",
+          "options": {
+            "style": "full",
+            "home_icon": "~",
+            "folder_separator_icon": "/"
+          },
+          "template": "<b>{{ if and .Root (ne .Path \"~\") (not .RootDir) }}{{ .Folder }}{{ else }}{{ .Path }}{{ end }}</b> "
+        },
+        {
+          "type": "git",
+          "style": "plain",
+          "foreground": "magenta",
+          "options": {
+            "branch_icon": "",
+            "commit_icon": "",
+            "tag_icon": "",
+            "no_commits_icon": ""
+          },
+          "template": "<b>(<green>{{ if .Rebase }}{{ .Rebase.HEAD }}{{ else if or .Merge .CherryPick .Revert }}{{ .Ref }}{{ else }}{{ .HEAD }}{{ end }}</>{{ if .Rebase }}<yellow>|</><red>rebase</>{{ else if .Merge }}<yellow>|</><red>merge</>{{ else if .CherryPick }}<yellow>|</><red>cherry-pick</>{{ else if .Revert }}<yellow>|</><red>revert</>{{ end }}{{ if .Staging.Changed }}<yellow>+</>{{ end }}{{ if or .Working.Modified .Working.Added .Working.Deleted .Working.Unmerged }}<red>*</>{{ end }}{{ if .Working.Untracked }}<red>?</>{{ end }})</b> "
+        },
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "blue",
+          "template": "<b>$</b>"
+        }
+      ]
+    }
+  ]
+}
