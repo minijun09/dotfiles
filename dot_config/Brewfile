@@ -11,6 +11,7 @@ cask "font-nanum-gothic"
 cask "font-nanum-myeongjo"
 cask "font-asta-sans"
 cask "font-black-han-sans"
+cask "font-sf-mono"
 
 # formulae
 brew "git"
@@ -24,6 +25,7 @@ brew "gh"
 brew "git-credential-oauth"
 brew "mole"
 brew "fastfetch"
+brew "tailscale"
 
 # appstore
 mas "GarageBand", id: 682658836
@@ -32,6 +34,8 @@ mas "Keynote", id: 361285480
 mas "Numbers", id: 361304891
 mas "Pages", id: 361309726
 mas "Amphetamine", id: 937984704
+mas "WireGuard" id: 1451685025
+mas "Tailscale" id: 1475387142
 
 # cask
 cask "rectangle"
