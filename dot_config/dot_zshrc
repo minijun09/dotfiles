@@ -73,9 +73,23 @@ ZSH_THEME="gentoo"
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git zsh-syntax-highlighting zsh-autosuggestions)
+plugins=(git)
+if [[ -r "$ZSH/oh-my-zsh.sh" ]]; then
+  source "$ZSH/oh-my-zsh.sh"
+fi
 
-source $ZSH/oh-my-zsh.sh
+# Prefer local plugins, then the Homebrew formulae. Load highlighting last.
+() {
+  local plugin dir
+  for plugin in zsh-autosuggestions zsh-syntax-highlighting; do
+    for dir in "${ZSH_CUSTOM:-$ZSH/custom}/plugins" "${HOMEBREW_PREFIX:-/opt/homebrew}/share" /usr/local/share; do
+      if [[ -r "$dir/$plugin/$plugin.zsh" ]]; then
+        source "$dir/$plugin/$plugin.zsh"
+        break
+      fi
+    done
+  done
+}
 
 # User configuration
 

@@ -1,6 +1,0 @@
-dotfiles
-
-bash setup.macos.sh
-zsh setup.zsh.sh
-bash setup.bash.sh
-powershell setup.windows.ps1

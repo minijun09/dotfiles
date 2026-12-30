@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+set -eo pipefail
+[[ $# -eq 0 ]] || { echo 'Usage: ./run-macos.sh' >&2; exit 2; }
+[[ $(uname -s) == Darwin ]] || { echo 'Requires macOS.' >&2; exit 1; }
 
 # Appearance
 defaults write NSGlobalDomain "AppleInterfaceStyleSwitchesAutomatically" -bool true
@@ -9,7 +12,7 @@ defaults write com.apple.dock "autohide" -bool "true"
 defaults write com.apple.dock "tilesize" -int "50"
 defaults write com.apple.dock "autohide-delay" -float "0"
 defaults write com.apple.dock "mineffect" -string "suck"
-killall Dock
+killall Dock 2>/dev/null || true
 
 # Finder
 defaults write com.apple.finder "QuitMenuItem" -bool "true"
@@ -24,7 +27,7 @@ defaults write com.apple.finder "ShowExternalHardDrivesOnDesktop" -bool true
 defaults write com.apple.finder "ShowRemovableMediaOnDesktop" -bool true
 defaults write com.apple.finder "ShowSidebar" -bool true
 defaults write com.apple.finder "FXPreferredViewStyle" -string "clmv" # Column view
-killall Finder
+killall Finder 2>/dev/null || true
 
 # Trackpad
 defaults write com.apple.AppleMultitouchTrackpad "FirstClickThreshold" -int "0"
@@ -38,7 +41,6 @@ defaults write NSGlobalDomain NSAutomaticPeriodSubstitutionEnabled -bool false
 defaults write NSGlobalDomain NSAutomaticCapitalizationEnabled -bool false
 defaults write NSGlobalDomain NSAutomaticSpellingCorrectionEnabled -bool false
 
-
 # Window Tiling
 defaults write com.apple.WindowManager "EnableTilingByEdgeDrag" -bool false
 defaults write com.apple.WindowManager "EnableTopTilingByEdgeDrag" -bool false
@@ -50,8 +52,8 @@ defaults write com.apple.menuextra.clock "ShowDayOfWeek" -bool true
 defaults -currentHost write com.apple.controlcenter "BatteryShowPercentage" -bool false
 
 # Message
-defaults write com.apple.MobileSMS "MMSShowSubject" -bool "true" && killall Messages
-
+defaults write com.apple.MobileSMS "MMSShowSubject" -bool "true"
+killall Messages 2>/dev/null || true
 
 # iTerm2
 restore_iterm_profiles() (
@@ -120,22 +122,6 @@ restore_apple_terminal_profiles() (
     done
 )
 
-terminal_config_dir="$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)/terminal"
+terminal_config_dir="$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)/dot_config/macos"
 restore_iterm_profiles "$terminal_config_dir/iterm2-profiles.json"
-if [[ $? -ne 0 ]]; then
-    printf '%s\n' 'Unable to restore iTerm2 preferences.' >&2
-    exit 1
-fi
 restore_apple_terminal_profiles "$terminal_config_dir/apple-terminal.plist"
-if [[ $? -ne 0 ]]; then
-    printf '%s\n' 'Unable to restore macOS Terminal preferences.' >&2
-    exit 1
-fi
-
-if ! which brew
-then
-    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-fi
-
-read -r -s -p "[sudo] sudo password for $(whoami):" pass
-brew bundle --file=./Brewfile

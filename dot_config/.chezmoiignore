@@ -1,0 +1,11 @@
+# Inputs for setup scripts, never deployed as home files.
+Brewfile
+winget.txt
+macos
+windows
+
+{{ if eq .chezmoi.os "windows" }}
+.bash_profile
+.bashrc
+.zshrc
+{{ end }}
